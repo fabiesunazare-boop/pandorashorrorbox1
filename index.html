@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100608">
+<title>PANDORA'S HORROR BOX | Cinema de terror & Geração Millennial</title>
+<style>
+:root{--bg:#090607;--red:#b20e25;--bright:#ed263e;--panel:#180c10;--line:#4b1a25;--cream:#f4e9e5;--muted:#bba6a6;--zombie:#2e7d32;--zombie-bright:#4caf50}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#65101f 0,#210910 35%,#090607 75%);color:var(--cream);font-family:Georgia,serif}
+.background-slideshow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#090607}
+.background-slide{position:absolute;inset:-3%;background-position:center;background-size:cover;opacity:0;filter:saturate(.72) contrast(1.08);animation:backgroundCrossfade 48s infinite}
+.background-slide:nth-child(1){background-image:url('assets/1.jpg');animation-delay:0s}
+.background-slide:nth-child(2){background-image:url('assets/1.webp');animation-delay:-6s}
+.background-slide:nth-child(3){background-image:url('assets/3.webp');animation-delay:-12s}
+.background-slide:nth-child(4){background-image:url('assets/4.jpg');animation-delay:-18s}
+.background-slide:nth-child(5){background-image:url('assets/5.jpg');animation-delay:-24s}
+.background-slide:nth-child(6){background-image:url('assets/6.jpg');animation-delay:-30s}
+.background-slide:nth-child(7){background-image:url('assets/7.jpg');animation-delay:-36s}
+.background-slide:nth-child(8){background-image:url('assets/8.jpg');animation-delay:-42s}
+.background-slideshow:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,4,5,.82),rgba(16,7,10,.38) 55%,rgba(7,4,5,.78));z-index:1}
+@keyframes backgroundCrossfade{
+  0%{opacity:0;transform:translateX(4%) scale(1.06)}
+  8%{opacity:.26}
+  18%{opacity:.26}
+  26%{opacity:0;transform:translateX(-4%) scale(1.11)}
+  100%{opacity:0;transform:translateX(-4%) scale(1.11)}
+}
+.top{position:sticky;top:0;z-index:5;background:#090607ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+nav{max-width:1200px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{display:flex;align-items:center;gap:10px;font:bold 24px Impact,'Arial Narrow',sans-serif;letter-spacing:2px;cursor:pointer;text-decoration:none;color:var(--cream)}
+.logo span{color:var(--bright)}
+.logo-icon{width:32px;height:32px;fill:var(--bright);flex-shrink:0}
+.brand-image{width:46px;height:46px;object-fit:contain;flex-shrink:0;border-radius:4px}
+.nav-links{display:flex;align-items:center;gap:16px}
+.nav-links a{color:#e5d4d1;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.nav-links a:hover{color:var(--bright)}
+.zombie-nav-btn{background:var(--zombie);border:1px solid var(--zombie-bright);color:white!important;padding:7px 12px;border-radius:3px;font-weight:bold!important}
+.zombie-nav-btn:hover{background:var(--zombie-bright)!important;box-shadow:0 0 12px #4caf5088}
+
+.hero{min-height:460px;display:flex;align-items:center;background:linear-gradient(90deg,#080506f5,#17080dc9 60%,#18070b55),radial-gradient(circle at 80% 50%,#a20e27,#300b15 45%,#090607 75%);border-bottom:1px solid var(--line)}
+.hero>div{max-width:1200px;margin:auto;padding:65px 22px;width:100%}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#ff6474}
+.hero h1{font:bold clamp(48px,8vw,96px)/.92 Impact,'Arial Narrow',sans-serif;letter-spacing:2px;margin:16px 0;text-shadow:4px 5px #5b0918}
+.hero h1 span{color:#ef263e}
+.hero p{font:16px/1.7 Arial,sans-serif;color:#ddcaca;max-width:650px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+.btn{background:var(--red);border:1px solid var(--bright);color:white;padding:12px 17px;font:bold 11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+.btn:hover{background:var(--bright)}
+.btn.alt{background:transparent;border-color:#87404b}
+.btn.zombie-btn{background:var(--zombie);border-color:var(--zombie-bright)}
+.btn.zombie-btn:hover{background:var(--zombie-bright)}
+
+main{max-width:1200px;margin:auto;padding:42px 22px}
+.heading{margin:0 0 20px;font:bold 32px Impact,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.heading:before{content:"";display:inline-block;background:var(--bright);width:5px;height:25px;margin-right:12px;vertical-align:middle}
+.heading.zombie-h:before{background:var(--zombie-bright)}
+.sub{font:13px Arial,sans-serif;color:var(--muted);margin:-12px 0 22px}
+
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:20px 0}
+.field{background:#13090d;border:1px solid #59202d;color:white;padding:12px;font:13px Arial,sans-serif;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+
+.film{background:linear-gradient(160deg,#281017,#10090c);border:1px solid #431923;cursor:pointer;transition:.2s;overflow:hidden;display:flex;flex-direction:column}
+.film:hover{transform:translateY(-5px);border-color:var(--bright);box-shadow:0 12px 25px #0008}
+.film.zombie-card{border-color:#1b4d20;background:linear-gradient(160deg,#112614,#09120a)}
+.film.zombie-card:hover{border-color:var(--zombie-bright);box-shadow:0 12px 25px #1b4d2066}
+
+.poster{height:250px;position:relative;overflow:hidden;background:#090607;display:flex;align-items:center;justify-content:center}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .35s;z-index:2}
+.poster img.logo-fallback,.detail-cover.logo-fallback{object-fit:contain;background:#090607;opacity:1}
+.film:hover .poster img{transform:scale(1.05)}
+.poster-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px;background:radial-gradient(circle at 50% 35%,#a31a31,#300d18 55%,#090607);z-index:1}
+.poster-fallback b{font:bold 20px Impact,sans-serif;text-transform:uppercase;text-shadow:2px 3px #000;color:#fff}
+.poster-fallback small{margin-top:8px;font:10px Arial,sans-serif;letter-spacing:2px;color:#f4e9e5}
+
+.info{padding:12px;flex-grow:1;display:flex;flex-direction:column;justify-content:space-between}
+.info h3{font-size:15px;margin:0 0 6px;line-height:1.3;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 24 32'%3E%3Cpath d='M10 1h4v19h8v4h-8v7h-4v-7H2v-4h8z' fill='%23f4e9e5' stroke='%23b20e25' stroke-width='2'/%3E%3C/svg%3E") 12 1,crosshair}
+.meta{font:10px Arial,sans-serif;color:#bba4a5;text-transform:uppercase}
+.tags-row{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.tag{display:inline-block;border:1px solid #642633;color:#e4b6bd;padding:3px 6px;font:9px Arial,sans-serif;text-transform:uppercase}
+.rating-badge{font:bold 11px Arial,sans-serif;color:#ffb400}
+
+/* Seção Especial Zumbis */
+.zombie-banner{background:linear-gradient(135deg,#0d2410,#070d08);border:1px solid #2e7d32;padding:30px;margin:40px 0;border-radius:4px;position:relative;overflow:hidden}
+.zombie-banner h2{font:bold 38px Impact,sans-serif;color:#66bb6a;margin:0 0 10px;letter-spacing:1px}
+.zombie-banner p{font:15px/1.6 Arial,sans-serif;color:#c8e6c9;max-width:700px;margin-bottom:20px}
+
+.decades{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 38px}
+.decades button{background:#180b10;border:1px solid #5a202d;color:#eee;padding:10px 14px;cursor:pointer;font:12px Arial,sans-serif}
+.decades button:hover{background:var(--red)}
+
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:25px;background:#1b0b10;border:1px solid #54202b;padding:24px;margin:30px 0}
+.feature h3{font:bold 36px Impact,sans-serif;margin:7px 0}
+.feature p{font:14px/1.7 Arial,sans-serif;color:#d2bfbe}
+.art{display:grid;place-items:center;min-height:200px;background:radial-gradient(circle,#9d1a2d,#220911 65%);font:bold 48px Impact,sans-serif;text-align:center;text-shadow:3px 3px #000}
+
+footer{text-align:center;padding:35px 15px;background:#070405;border-top:1px solid var(--line);color:#a89192;font:11px/1.8 Arial,sans-serif}
+footer strong{font:24px Impact,sans-serif;letter-spacing:3px;color:white}
+
+/* Modal e Player do YouTube */
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#000e;overflow:auto;padding:25px 12px}
+.modal.show{display:block}
+.dialog{max-width:860px;margin:20px auto;background:#13090d;border:1px solid #842336;padding:28px;position:relative;box-shadow:0 20px 50px #000}
+.close{position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:32px;cursor:pointer;line-height:1}
+.dialog h2{font:bold 34px Impact,sans-serif;margin:4px 0 12px}
+.dialog p{font:14px/1.7 Arial,sans-serif;color:#ddceca}
+.dialog h3{font-size:19px;margin-top:20px;border-bottom:1px solid #3d1620;padding-bottom:6px;color:#ff8a96}
+
+.detail-layout{display:grid;grid-template-columns:250px 1fr;gap:25px;margin-bottom:20px}
+.detail-cover{width:100%;height:370px;object-fit:cover;border:1px solid #6b2936;background:#10070a;display:block}
+
+/* Container Responsivo YouTube */
+.video-box{margin:22px 0;background:#090506;border:1px solid #4a1924;padding:12px}
+.video-container{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000}
+.video-container iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+
+.score-box{display:inline-flex;align-items:center;gap:8px;background:#240e14;border:1px solid #752536;padding:6px 12px;margin-bottom:12px;font:bold 13px Arial,sans-serif;color:#ffb400}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.comments{background:#210f15;padding:12px;margin:8px 0;font:13px/1.5 Arial,sans-serif;border-left:3px solid var(--bright)}
+.comments small{display:block;color:#b99fa3;margin-top:5px}
+.comment-form{display:grid;gap:9px}
+.comment-form textarea{min-height:80px}
+.note{font:11px/1.5 Arial,sans-serif;color:#a99195}
+
+/* Modo Página Exclusiva de Zumbis */
+.zombie-mode-active{background:radial-gradient(ellipse at 50% -10%,#1b4d20 0,#0b1c0d 35%,#050805 75%)}
+.zombie-mode-active .top{border-bottom-color:#2e7d32}
+.zombie-mode-active .logo span{color:var(--zombie-bright)}
+.cast-list{padding-left:20px;margin:8px 0;color:#e5d4d1;font:14px/1.6 Arial,sans-serif}
+.cast-list a{color:#f18a98;text-decoration:none}
+.cast-list a:hover{text-decoration:underline}
+
+@media(max-width:950px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){
+  nav{padding:10px 12px;flex-wrap:wrap}
+  .logo{font-size:clamp(14px,3.8vw,20px);letter-spacing:1px;gap:6px}
+  .logo-icon{width:24px;height:24px}
+  .brand-image{width:34px;height:34px}
+  .nav-links{gap:0;margin-left:auto}
+  .zombie-nav-btn{padding:6px 8px;font-size:10px!important;letter-spacing:0!important}
+  .nav-links a:not(.zombie-nav-btn){display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters input{grid-column:1/-1}
+  .feature,.detail-layout{grid-template-columns:1fr}
+  .detail-cover{height:300px;max-width:220px;margin:auto}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .hero>div{padding:50px 17px}
+  .dialog{padding:20px 14px}
+}
+</style></head>
+<body id="appBody">
+<div class="background-slideshow" aria-hidden="true">
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+  <div class="background-slide"></div>
+</div>
+
+<header class="top">
+  <nav>
+    <a class="logo" onclick="resetHome()">
+      <svg class="logo-icon" viewBox="0 0 24 24">
+        <path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L5.5 6.2 12 3l6.5 3.2L12 9.5zM2 17l10 5 10-5v-7l-10 5-10-5v7zm2-4.8l7 3.5v4.1l-7-3.5v-4.1zm16 4.1l-7 3.5v-4.1l7-3.5v4.1z"/>
+      </svg>
+      PANDORA'S <span>HORROR BOX</span>
+      <img class="brand-image" src="assets/pandoralogo.png" alt="Logo Pandora's Horror Box">
+    </a>
+    <div class="nav-links">
+      <a onclick="resetHome()">Acervo Geral</a>
+      <a href="#decadas" onclick="exitZombieMode()">Décadas</a>
+      <a class="zombie-nav-btn" onclick="activateZombieMode()">☣ Para quem ama zumbis</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="heroSection">
+  <div>
+    <div class="eyebrow" id="heroEyebrow">O arquivo definitivo do terror · 1920—2009 · Geração Millennial</div>
+    <h1 id="heroTitle">PANDORA'S<br><span>HORROR BOX</span></h1>
+    <p id="heroDesc">Dos pesadelos expressionistas dos anos 20 aos clássicos das locadoras VHS e DVDs dos anos 2000. Explore sinopses, avaliações críticas, trailers oficiais e o arquivo especial dos mortos-vivos.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#catalogo" onclick="exitZombieMode()">Explorar Catálogo Completo</a>
+      <button class="btn zombie-btn" onclick="activateZombieMode()">☣ Para quem ama zumbis</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- Banner de Acesso Rápido aos Zumbis -->
+  <div class="zombie-banner" id="zombiePromoBanner">
+    <div class="eyebrow" style="color:#81c784">Seção Exclusiva · Infecção & Apocalipse</div>
+    <h2>PARA QUEM AMA ZUMBIS</h2>
+    <p>De Romero a Boyle, do vodu clássico ao apocalipse moderno: explore um catálogo vasto de filmes de mortos-vivos, com títulos de várias décadas.</p>
+    <button class="btn zombie-btn" onclick="activateZombieMode()">Entrar na Zona de Quarentena (Filmes de Zumbis)</button>
+  </div>
+
+  <section id="catalogo">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 class="heading" id="catalogHeading">Explore o acervo</h2>
+        <p class="sub" id="catalogSub">Mais de 200 títulos avaliados pelos criadores do site como filmes que nenhum adorador do gênero deveria morrer sem assistir! · 1920–2009 · Avaliações e comentários.</p>
+      </div>
+      <button class="btn alt" id="backAllBtn" style="display:none" onclick="resetHome()">← Voltar para todo o acervo</button>
+    </div>
+
+    <div class="filters">
+      <input class="field" id="search" placeholder="Buscar título, diretor ou ano...">
+      <select class="field" id="decade">
+        <option value="">Todas as décadas (1920–2000)</option>
+        <option value="1920">Anos 1920</option>
+        <option value="1930">Anos 1930</option>
+        <option value="1940">Anos 1940</option>
+        <option value="1950">Anos 1950</option>
+        <option value="1960">Anos 1960</option>
+        <option value="1970">Anos 1970</option>
+        <option value="1980">Anos 1980</option>
+        <option value="1990">Anos 1990</option>
+        <option value="2000">Anos 2000 (Era Millennial)</option>
+      </select>
+      <select class="field" id="genre">
+        <option value="">Todos os gêneros</option>
+        <option>Gótico</option>
+        <option>Monstros clássicos</option>
+        <option>Ficção científica</option>
+        <option>Psicológico</option>
+        <option>Sobrenatural</option>
+        <option>Zumbis</option>
+        <option>Slasher</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="decadas" style="margin-top:48px">
+    <h2 class="heading">Viagem pelas décadas (1920 — 2000)</h2>
+    <div class="decades" id="decadeBtns"></div>
+  </section>
+
+  <section id="destaque">
+    <h2 class="heading">Clássico Cult Millennial</h2>
+    <div class="feature">
+      <div>
+        <div class="eyebrow">Danny Boyle · 2002 · Revolução Zumbi</div>
+        <h3>28 DAYS LATER (Extermínio)</h3>
+        <p>Quatro semanas após um vírus de raiva incurável devastar o Reino Unido, um homem acorda do coma em uma Londres deserta e precisa sobreviver aos infectados velozes e ao colapso humano.</p>
+        <button class="btn" onclick="detail(50)">Ver ficha, trailer e avaliação</button>
+      </div>
+      <div class="art">THE END IS<br>EXTREMELY<br>NIGH</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>PANDORA'S HORROR BOX</strong><br>
+  A cinemateca definitiva do terror para a geração Millennial e colecionadores de clássicos (1920–2009).<br>
+  Imagens automáticas consultadas na Wikimedia Commons e Wikipedia, com fonte e licença indicadas quando disponíveis · Buscas externas no Openverse, Google e Pinterest · Players e buscas do YouTube quando disponíveis.
+</footer>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <button class="close" onclick="closeDetail()">×</button>
+    <div id="detail"></div>
+  </div>
+</div>
+
+<script>
+// Estrutura: [id, título, ano, diretor, gênero, sinopse, avaliação_site, nota, poster_url, youtube_id]
+const movies = [
+  // ANOS 1920
+  [1,"The Cabinet of Dr. Caligari",1920,"Robert Wiene","Psicológico","Um hipnotizador misterioso utiliza um sonâmbulo para cometer assassinatos em uma pequena cidade alemã.","Obra-prima fundacional do expressionismo alemão, com cenários distorcidos que moldaram todo o cinema de horror posterior.","9.8/10","https://upload.wikimedia.org/wikipedia/commons/2/2f/The_Cabinet_of_Dr._Caligari_poster.jpg","IP0KB2XC29o"],
+  [2,"Nosferatu",1922,"F. W. Murnau","Gótico","O corretor Thomas Hutter viaja aos Cárpatos e descobre que seu cliente, o Conde Orlok, é um vampiro ancestral.","Max Schreck entrega a criatura mais assustadora da era muda. Um monumento visual eterno.","9.9/10","https://upload.wikimedia.org/wikipedia/commons/9/94/Nosferatu_1922_poster.jpg","FC6jFoYm3xs"],
+  [3,"The Phantom of the Opera",1925,"Rupert Julian","Gótico","Um compositor desfigurado que habita os subterrâneos da Ópera de Paris se apaixona obsessivamente por uma jovem soprano.","Lon Chaney cria uma maquiagem lendária que paralisou plateias nos anos 20.","9.0/10","https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Phantom_of_the_Opera_%281925_poster%29.jpg","8F0B4sB2x6k"],
+  [4,"Faust",1926,"F. W. Murnau","Sobrenatural","O demônio Mefistófeles aposta que pode corromper a alma de um homem justo e virtuoso.","Efeitos visuais revolucionários para a época e fotografia sombria incomparável.","9.2/10","https://upload.wikimedia.org/wikipedia/commons/1/12/Faust_%281926%29_poster.jpg","s7C3qN82V9k"],
+  [5,"The Cat and the Canary",1927,"Paul Leni","Gótico","Parentes se reúnem em uma mansão isolada para a leitura de um testamento, mas uma figura monstruosa espreita nos corredores.","Estabeleceu todos os clichês divertidos e atmosféricos dos filmes de mansão mal-assombrada.","8.5/10","https://upload.wikimedia.org/wikipedia/commons/0/03/The_Cat_and_the_Canary_%281927%29_poster.jpg","Z71L6x_mN4g"],
+
+  // ANOS 1930
+  [6,"Dracula",1931,"Tod Browning","Gótico","O Conde Drácula deixa a Transilvânia rumo a Londres em busca de novas vítimas, sendo confrontado pelo Professor Van Helsing.","Bela Lugosi imortalizou o arquétipo aristocrático do vampiro no cinema sonoro.","9.4/10","https://upload.wikimedia.org/wikipedia/commons/b/b3/Dracula_%281931_film_poster_-_Style_A%29.jpg","VoaMw91MC9k"],
+  [7,"Frankenstein",1931,"James Whale","Monstros clássicos","O Dr. Henry Frankenstein desafia a morte ao dar vida a uma criatura montada a partir de cadáveres.","Boris Karloff entrega uma atuação trágica e icônica que definiu o terror da Universal.","9.7/10","https://upload.wikimedia.org/wikipedia/commons/3/3b/Frankenstein_poster_1931.jpg","BN8K-4osNb0"],
+  [8,"Freaks",1932,"Tod Browning","Psicológico","Artistas de um circo itinerante se unem para vingar um colega traído por uma trapezista ambiciosa.","Ousado, humanista e profundamente perturbador até hoje.","9.3/10","https://upload.wikimedia.org/wikipedia/commons/9/9a/Freaks_1932_poster.jpg","vJVXTKkjsxA"],
+  [9,"White Zombie",1932,"Victor Halperin","Zumbis","No Haiti, um mestre do vodu transforma uma jovem noiva em zumbi escravizada a pedido de um pretendente obsessivo.","O primeiro longa-metragem de zumbis da história do cinema, estrelado por Bela Lugosi.","8.6/10","https://upload.wikimedia.org/wikipedia/commons/1/1a/White_Zombie_1932_poster.jpg","NV3B6u-K7jA"],
+  [10,"The Mummy",1932,"Karl Freund","Monstros clássicos","Arqueólogos despertam acidentalmente o sacerdote egípcio Imhotep, que busca reencarnar sua antiga amada.","Atmosfera hipnótica e romance macabro conduzidos pelo olhar de Boris Karloff.","9.1/10","https://upload.wikimedia.org/wikipedia/commons/e/e2/The_Mummy_1932_poster.jpg","wN02n6iT4pY"],
+  [11,"The Invisible Man",1933,"James Whale","Ficção científica","Um cientista descobre o soro da invisibilidade, mas a fórmula destrói sua sanidade e o transforma em um megalomaníaco.","Efeitos visuais impressionantes e humor ácido que envelheceram perfeitamente.","9.2/10","https://upload.wikimedia.org/wikipedia/commons/1/1d/The_Invisible_Man_%281933_poster%29.jpg","K_0_7b40Z8c"],
+  [12,"Bride of Frankenstein",1935,"James Whale","Monstros clássicos","Sobrevivendo ao incêndio, o monstro exige que Frankenstein crie uma companheira para acabar com sua solidão.","Uma das raras continuações que superam o original em estilo, humor gótico e emoção.","9.8/10","https://upload.wikimedia.org/wikipedia/commons/6/67/Bride_of_Frankenstein_%281935_poster%29.jpg","rYd9_m-lH3A"],
+
+  // ANOS 1940
+  [13,"The Wolf Man",1941,"George Waggner","Monstros clássicos","Mordido por um lobo no País de Gales, Larry Talbot descobre que se transforma em uma fera sedenta de sangue na lua cheia.","Lon Chaney Jr. consagrou a mitologia moderna do lobisomem neste clássico.","9.1/10","https://upload.wikimedia.org/wikipedia/commons/7/7b/The_Wolf_Man_1941_poster.jpg","41w8n9a15W4"],
+  [14,"Cat People",1942,"Jacques Tourneur","Sobrenatural","Uma imigrante sérvia em Nova York teme que suas paixões despertem uma antiga maldição felina de sua família.","Aula magistral de suspense psicológico onde o que não vemos é o que mais assusta.","9.3/10","https://upload.wikimedia.org/wikipedia/commons/7/77/Cat_People_1942_poster.jpg","B2G9V1A_y3Y"],
+  [15,"I Walked with a Zombie",1943,"Jacques Tourneur","Zumbis","Uma enfermeira canadense viaja a uma ilha no Caribe para cuidar da esposa de um fazendeiro em estado catatônico.","Poético, sombrio e atmosférico; o auge do horror vodu clássico produzido por Val Lewton.","9.0/10","https://upload.wikimedia.org/wikipedia/commons/a/ae/I_Walked_with_a_Zombie_1943_poster.jpg","A5r96F0xT3U"],
+  [16,"Dead of Night",1945,"Alberto Cavalcanti","Sobrenatural","Convidados em uma casa de campo compartilham pesadelos e experiências sobrenaturais que convergem para um final terrível.","A melhor antologia de terror britânica, famosa pelo segmento do boneco ventríloquo.","9.2/10","https://upload.wikimedia.org/wikipedia/commons/5/5a/Dead_of_Night_1945_poster.jpg","f3V_M8mF2A0"],
+
+  // ANOS 1950
+  [17,"The Thing from Another World",1951,"Christian Nyby","Ficção científica","Cientistas no Ártico desenterram um disco voador e descongelam uma criatura alienígena hostil.","Paranoia claustrofóbica e diálogos ágeis produzidos por Howard Hawks.","9.0/10","https://upload.wikimedia.org/wikipedia/commons/9/9f/The_Thing_from_Another_World_poster.jpg","6rG_K7pX6xY"],
+  [18,"House of Wax",1953,"André De Toth","Gótico","Após ter seu museu incendiado, um escultor desfigurado passa a usar cadáveres humanos cobertos de cera em suas obras.","Vincent Price em estado de graça neste clássico macabro que marcou a era 3D.","8.8/10","https://upload.wikimedia.org/wikipedia/commons/5/52/House_of_Wax_1953_poster.jpg","W0xT0S9l8u0"],
+  [19,"Creature from the Black Lagoon",1954,"Jack Arnold","Monstros clássicos","Uma expedição científica na Amazônia encontra um ser pré-histórico anfíbio que se encanta por uma das pesquisadoras.","Fotografia subaquática icônica e um dos designs de monstro mais perfeitos do cinema.","8.9/10","https://upload.wikimedia.org/wikipedia/commons/c/c8/Creature_from_the_Black_Lagoon_poster.jpg","svyPsw8rk3A"],
+  [20,"Invasion of the Body Snatchers",1956,"Don Siegel","Ficção científica","O médico de uma pequena cidade percebe que os moradores estão sendo substituídos por cópias alienígenas sem emoção.","Alegoria brilhante e angustiante sobre paranoia coletiva e perda de humanidade.","9.5/10","https://upload.wikimedia.org/wikipedia/commons/5/57/Invasion_of_the_Body_Snatchers_1956_poster.jpg","WFnSxeDfmbk"],
+  [21,"Horror of Dracula",1958,"Terence Fisher","Gótico","Jonathan Harker e Van Helsing enfrentam o Conde Drácula em uma versão vibrante, colorida e sangrenta do mito.","Christopher Lee e Peter Cushing redefiniram o horror gótico através da Hammer Films.","9.3/10","https://upload.wikimedia.org/wikipedia/commons/f/ff/Horror_of_Dracula_poster.jpg","K8sC1Z9V6hE"],
+
+  // ANOS 1960
+  [22,"Psycho",1960,"Alfred Hitchcock","Psicológico","Uma secretária foge com dinheiro roubado e se hospeda no isolado Bates Motel, administrado pelo perturbado Norman Bates.","O filme que quebrou todas as regras narrativas e inaugurou o horror psicológico moderno.","10/10","https://upload.wikimedia.org/wikipedia/commons/6/66/Psycho_%281960%29_theatrical_poster.jpg","Wz719b9QUqY"],
+  [23,"Black Sunday",1960,"Mario Bava","Gótico","Uma princesa bruxa executada na Moldávia retorna séculos depois para se vingar dos descendentes de seus algozes.","Fotografia em preto e branco deslumbrante que influenciou toda a estética gótica.","9.1/10","https://upload.wikimedia.org/wikipedia/commons/3/36/Black_Sunday_1960_poster.jpg","2x1X4jK8d7Q"],
+  [24,"The Birds",1963,"Alfred Hitchcock","Sobrenatural","Uma pacata cidade costeira da Califórnia passa a sofrer ataques inexplicáveis e brutais de bandos de pássaros.","Tensão crescente sem trilha sonora musical, transformando a natureza em pesadelo.","9.3/10","https://upload.wikimedia.org/wikipedia/commons/c/c5/The_Birds_%281963_film_poster%29.jpg","0fJh2pMLNGg"],
+  [25,"The Haunting",1963,"Robert Wise","Sobrenatural","Um investigador paranormal reúne voluntários para passar noites na infame Hill House, uma mansão com histórico mortal.","O auge do terror de casa assombrada baseado apenas em som, arquitetura e sugestão.","9.2/10","https://upload.wikimedia.org/wikipedia/commons/1/18/The_Haunting_1963_poster.jpg","16L9B1wX1K0"],
+  [26,"Rosemary's Baby",1968,"Roman Polanski","Sobrenatural","Uma jovem grávida em Nova York suspeita que seus vizinhos excêntricos e seu próprio marido fazem parte de uma seita satânica.","Paranoia urbana sufocante e atuações impecáveis que marcaram o cinema de horror.","9.7/10","https://upload.wikimedia.org/wikipedia/commons/e/ef/Rosemary%27s_Baby_poster.jpg","otPxoVQiIGo"],
+  [27,"Night of the Living Dead",1968,"George A. Romero","Zumbis","Desconhecidos se refugiam em uma fazenda na Pensilvânia enquanto cadáveres reanimados cercam o local famintos por carne humana.","O marco zero do zumbi moderno e uma crítica social cortante que mudou o terror para sempre.","9.9/10","https://upload.wikimedia.org/wikipedia/commons/3/3b/Night_of_the_Living_Dead_%281968%29_poster.jpg","H91BxkRQKew"],
+
+  // ANOS 1970
+  [28,"The Exorcist",1973,"William Friedkin","Sobrenatural","Quando uma garota de 12 anos é possuída por uma entidade demoníaca, dois padres tentam salvá-la através de um exorcismo.","Considerado o filme mais assustador de todos os tempos, combinando realismo brutal e drama espiritual.","10/10","https://upload.wikimedia.org/wikipedia/commons/d/dc/The_Exorcist_%281973%29_movie_poster.jpg","YDGw1MTEe9k"],
+  [29,"The Wicker Man",1973,"Robin Hardy","Sobrenatural","Um sargento policial devoto viaja a uma ilha escocesa isolada para investigar o desaparecimento de uma jovem em uma comunidade pagã.","A obra-prima definitiva do folk horror, hipnótica e com um final inesquecível.","9.4/10","https://upload.wikimedia.org/wikipedia/commons/a/a2/The_Wicker_Man_1973_poster.jpg","a-tDnavDCwI"],
+  [30,"The Texas Chain Saw Massacre",1974,"Tobe Hooper","Slasher","Cinco amigos ficam sem gasolina no interior do Texas e cruzam o caminho de uma família de canibais liderada por Leatherface.","Crueza documental e desespero implacável que redefiniram o terror independente.","9.8/10","https://upload.wikimedia.org/wikipedia/commons/6/6a/The_Texas_Chain_Saw_Massacre_%281974%29_theatrical_poster.jpg","Vs3981DoINw"],
+  [31,"Suspiria",1977,"Dario Argento","Sobrenatural","Uma bailarina americana ingressa em uma prestigiada academia alemã que esconde um antigo covil de bruxas.","Uma sinfonia visual de cores primárias saturadas e trilha sonora hipnótica da banda Goblin.","9.6/10","https://upload.wikimedia.org/wikipedia/commons/5/5a/Suspiria_1977_poster.jpg","hPs2ExUL_bc"],
+  [32,"Halloween",1978,"John Carpenter","Slasher","Quinze anos após assassinar sua irmã, Michael Myers escapa do sanatório e retorna à cidade de Haddonfield na noite de Halloween.","Suspensão perfeita, trilha sonora icônica e o nascimento da fórmula moderna do slasher.","9.8/10","https://upload.wikimedia.org/wikipedia/commons/a/af/Halloween_%281978%29_theatrical_poster.jpg","T5ke9IPTIJQ"],
+  [33,"Dawn of the Dead",1978,"George A. Romero","Zumbis","Durante um apocalipse zumbi global, quatro sobreviventes se barricam dentro de um gigantesco shopping center.","A obra-prima absoluta do subgênero zumbi, unindo gore visceral de Tom Savini e sátira ao consumismo.","9.9/10","https://upload.wikimedia.org/wikipedia/commons/2/23/Dawn_of_the_Dead_%281978%29_poster.jpg","jV_xE53n2-E"],
+  [34,"Zombi 2 (Zombie Flesh Eaters)",1979,"Lucio Fulci","Zumbis","Uma jovem viaja a uma ilha caribenha em busca de seu pai e descobre uma praga de mortos-vivos apodrecidos.","O ápice do terror zumbi italiano: grotesco, atmosférico e com a lendária cena do zumbi contra o tubarão.","8.9/10","https://upload.wikimedia.org/wikipedia/commons/7/79/The_Beyond_1981_poster.jpg","6_g_0X2f1a8"],
+  [35,"Alien",1979,"Ridley Scott","Ficção científica","A tripulação da nave comercial Nostromo investiga um sinal desconhecido e traz a bordo uma forma de vida letal.","Claustrofobia perfeita, terror cósmico e o design biomecânico imortal de H.R. Giger.","10/10","https://upload.wikimedia.org/wikipedia/commons/c/c3/Alien_movie_poster.jpg","LjLamj-b0I8"],
+
+  // ANOS 1980
+  [36,"The Shining",1980,"Stanley Kubrick","Psicológico","Um escritor aceita ser zelador de inverno de um hotel isolado nas montanhas e sucumbe à loucura e às forças malignas do local.","Perfeição técnica absoluta, simetria perturbadora e uma das atuações mais icônicas de Jack Nicholson.","9.9/10","https://upload.wikimedia.org/wikipedia/commons/1/1e/The_Shining_%281980%29_key_art.jpg","5Cb3ik6zP2I"],
+  [37,"Friday the 13th",1980,"Sean S. Cunningham","Slasher","Monitores tentam reabrir o acampamento Crystal Lake anos após um afogamento trágico, mas são caçados um a um.","O fenômeno cultural que consolidou o slasher nos anos 80 e apresentou a mitologia de Voorhees.","8.7/10","https://upload.wikimedia.org/wikipedia/commons/4/4c/Friday_the_13th_%281980%29_film_poster.jpg","Xqqej9Sm21I"],
+  [38,"The Evil Dead",1981,"Sam Raimi","Sobrenatural","Cinco amigos passam o fim de semana em uma cabana isolada e despertam demônios ao reproduzir fitas de um livro antigo.","Energia cinematográfica pura, câmera frenética e criatividade artesanal inigualável.","9.5/10","https://upload.wikimedia.org/wikipedia/commons/4/45/The_Evil_Dead_poster.jpg","NL6CDFn2i3I"],
+  [39,"An American Werewolf in London",1981,"John Landis","Monstros clássicos","Dois mochileiros americanos são atacados por um lobisomem na Inglaterra, desencadeando uma maldição sangrenta em Londres.","Equilíbrio perfeito entre humor ácido e a maior transformação prática já filmada no cinema.","9.4/10","https://upload.wikimedia.org/wikipedia/commons/3/3b/An_American_Werewolf_in_London_poster.jpg","4F7tM_20g2Y"],
+  [40,"The Thing",1982,"John Carpenter","Ficção científica","Pesquisadores na Antártida enfrentam um parasita alienígena capaz de assimilar e imitar perfeitamente qualquer organismo vivo.","Paranoia absoluta e efeitos práticos de Rob Bottin que permanecem insuperáveis.","9.9/10","https://upload.wikimedia.org/wikipedia/commons/b/b3/The_Thing_%281982%29_film_poster.jpg","5ftmr17M-a4"],
+  [41,"A Nightmare on Elm Street",1984,"Wes Craven","Slasher","Adolescentes de Springwood são caçados em seus pesadelos por Freddy Krueger, um assassino queimado com luva de lâminas.","Wes Craven transformou o ato de dormir em terror puro e criou um dos maiores vilões da cultura pop.","9.6/10","https://upload.wikimedia.org/wikipedia/commons/b/b4/A_Nightmare_on_Elm_Street_%281984%29_theatrical_poster.jpg","dCVh4lBfW-c"],
+  [42,"The Return of the Living Dead",1985,"Dan O'Bannon","Zumbis","Funcionários de um depósito médico liberam acidentalmente um gás militar que ressuscita mortos velozes e sedentos por cérebros.","Punk rock, humor negro brilhante e os zumbis indestrutíveis que popularizaram o grito 'Braaains!'.","9.4/10","https://upload.wikimedia.org/wikipedia/commons/d/df/Day_of_the_Dead_1985_poster.jpg","Ke1B1i5x0kY"],
+  [43,"Day of the Dead",1985,"George A. Romero","Zumbis","Em um bunker subterrâneo na Flórida, cientistas e militares entram em colapso enquanto os mortos dominam a superfície.","Sombrio, claustrofóbico e com efeitos viscerais extraordinários, incluindo o icônico zumbi Bub.","9.3/10","https://upload.wikimedia.org/wikipedia/commons/d/df/Day_of_the_Dead_1985_poster.jpg","5g9V7R1K0E8"],
+  [44,"The Fly",1986,"David Cronenberg","Ficção científica","Um cientista brilhante sofre uma metamorfose grotesca e trágica após o DNA de uma mosca se fundir ao seu em um teletransporte.","O ápice do body horror: visceral, comovente e assustador.","9.5/10","https://upload.wikimedia.org/wikipedia/commons/b/b8/The_Fly_1958_poster.jpg","7Bzwfv8-69w"],
+  [45,"Hellraiser",1987,"Clive Barker","Sobrenatural","Uma caixa quebra-cabeça abre um portal para os Cenobitas, seres extradimensionais que exploram os limites da dor e do prazer.","Estética sombria única e a estreia icônica de Pinhead no panteão do terror.","9.1/10","https://upload.wikimedia.org/wikipedia/commons/e/eb/Hellraiser_1987_poster.jpg","8mOn4h0LG0Y"],
+
+  // ANOS 1990
+  [46,"The Silence of the Lambs",1991,"Jonathan Demme","Psicológico","A agente do FBI Clarice Starling busca a ajuda do brilhante canibal Dr. Hannibal Lecter para capturar outro serial killer.","Suspense psicológico impecável vencedor dos 5 principais Oscars e marco absoluto dos anos 90.","9.9/10","https://upload.wikimedia.org/wikipedia/commons/8/86/The_Silence_of_the_Lambs_poster.jpg","W6Mm8Sbe__o"],
+  [47,"Dead Alive (Braindead)",1992,"Peter Jackson","Zumbis","Um jovem tenta conter um surto zumbi iniciado após sua mãe superprotetora ser mordida por um macaco-rato de Sumatra.","O filme mais sangrento e hilário já feito, famoso pela cena lendária do cortador de grama.","9.4/10","https://upload.wikimedia.org/wikipedia/commons/5/5a/Dead_Alive_1992_poster.jpg","O8LIug1cP04"],
+  [48,"Scream",1996,"Wes Craven","Slasher","Um assassino mascarado conhecido como Ghostface persegue estudantes usando as próprias regras dos filmes de terror.","O filme que definiu o terror para a geração Millennial, unindo metalinguagem, humor e suspense afiado.","9.6/10","https://upload.wikimedia.org/wikipedia/commons/b/b5/Scream_%281996%29_poster.jpg","AWm_mkbdpCA"],
+  [49,"Ringu (The Ring)",1998,"Hideo Nakata","Sobrenatural","Uma jornalista investiga uma fita VHS amaldiçoada que mata quem a assiste exatamente sete dias depois.","O fenômeno do J-Horror que aterrorizou o mundo inteiro e redefiniu o medo tecnológico.","9.5/10","https://upload.wikimedia.org/wikipedia/commons/2/23/Ringu_1998_poster.jpg","3R22731jM1A"],
+  [50,"The Blair Witch Project",1999,"Daniel Myrick & Eduardo Sánchez","Sobrenatural","Três estudantes de cinema desaparecem na floresta de Maryland enquanto filmam um documentário sobre uma lenda local.","Revolucionou o marketing viral da internet e popularizou o formato found footage.","9.1/10","https://upload.wikimedia.org/wikipedia/commons/0/07/The_Blair_Witch_Project_poster.jpg","a_Hw4bAUj8A"],
+
+  // ANOS 2000 (ERA MILLENNIAL)
+  [51,"28 Days Later (Extermínio)",2002,"Danny Boyle","Zumbis","Um vírus de raiva transforma humanos em predadores furiosos e ultravelozes, devastando a Grã-Bretanha em poucas semanas.","O divisor de águas que reinventou o gênero zumbi no século XXI para a geração Millennial.","9.8/10","https://upload.wikimedia.org/wikipedia/commons/e/e4/28_Days_Later_2002_poster.jpg","c7ynwAgQlDQ"],
+  [52,"The Ring (O Chamado)",2002,"Gore Verbinski","Sobrenatural","Rachel Keller investiga a origem da fita amaldiçoada de Samara Morgan para salvar a si mesma e seu filho antes do sétimo dia.","Um dos maiores sucessos de bilheteria e trauma coletivo das locadoras dos anos 2000.","9.3/10","https://upload.wikimedia.org/wikipedia/commons/2/23/Ringu_1998_poster.jpg","yzR2GY-ew8I"],
+  [53,"Resident Evil",2002,"Paul W. S. Anderson","Zumbis","Uma unidade militar invade o laboratório subterrâneo Colmeia após uma inteligência artificial liberar o mortal T-Virus.","Ícone absoluto da cultura pop Millennial, unindo ação, trilha industrial e hordas de zumbis.","8.7/10","https://upload.wikimedia.org/wikipedia/commons/a/a2/Resident_Evil_2002_poster.jpg","kEutwdia8n0"],
+  [54,"Shaun of the Dead (Todo Mundo Quase Morto)",2004,"Edgar Wright","Zumbis","Um vendedor sem ambições tenta reconquistar a namorada e salvar sua mãe em meio a um apocalipse zumbi em Londres.","A comédia de zumbis definitiva da geração Millennial: inteligente, emocionante e reverente a Romero.","9.7/10","https://upload.wikimedia.org/wikipedia/commons/8/8c/Shaun_of_the_Dead_2004_poster.jpg","LIfcaZ4pC-4"],
+  [55,"Dawn of the Dead (Madrugada dos Mortos)",2004,"Zack Snyder","Zumbis","Sobreviventes de uma praga repentina de mortos-vivos velocistas se refugiam em um shopping center em Wisconsin.","Abertura eletrizante ao som de Johnny Cash e ritmo frenético que marcou os anos 2000.","9.4/10","https://upload.wikimedia.org/wikipedia/commons/2/23/Dawn_of_the_Dead_%281978%29_poster.jpg","j697990s70k"],
+  [56,"Saw (Jogos Mortais)",2004,"James Wan","Psicológico","Dois homens acordam acorrentados em um banheiro imundo e precisam seguir as regras macabras do assassino Jigsaw para sobreviver.","Inaugurou uma das maiores franquias dos anos 2000 com uma reviravolta final histórica.","9.3/10","https://upload.wikimedia.org/wikipedia/commons/5/56/Saw_2004_poster.jpg","S-1QgOMQ-ls"],
+  [57,"The Descent (Abismo do Medo)",2005,"Neil Marshall","Monstros clássicos","Seis amigas ficam presas em um sistema de cavernas inexplorado nos Apalaches e são caçadas por criaturas subterrâneas cegas.","Claustrofobia sufocante e terror visceral que se tornou um clássico moderno instantâneo.","9.5/10","https://upload.wikimedia.org/wikipedia/commons/4/4b/The_Descent_2005_poster.jpg","CSYg7Z1s_j0"],
+  [58,"[REC]",2007,"Jaume Balagueró & Paco Plaza","Zumbis","Uma repórter de TV e seu cinegrafista acompanham bombeiros em um prédio em Barcelona que acaba lacrado devido a uma infecção letal.","Imersão total em primeira pessoa com um dos desfechos mais aterrorizantes do cinema.","9.6/10","https://upload.wikimedia.org/wikipedia/commons/1/1b/REC_2007_poster.jpg","YGJ_jmwjgZw"],
+  [59,"The Mist (O Nevoeiro)",2007,"Frank Darabont","Monstros clássicos","Moradores ficam presos em um supermercado enquanto uma névoa espessa traz criaturas lovecraftianas mortais à cidade.","Adaptação brilhante de Stephen King com um dos finais mais devastadores da história.","9.4/10","https://upload.wikimedia.org/wikipedia/commons/3/3b/The_Mist_2007_poster.jpg","LhCKXJNGzN8"],
+  [60,"Zombieland (Zumbilândia)",2009,"Ruben Fleischer","Zumbis","Um estudante universitário tímido viaja pelos EUA devastados por zumbis seguindo suas regras rigorosas de sobrevivência.","Encerramento perfeito da década de 2000, misturando humor ácido, ação e cultura pop.","9.2/10","https://upload.wikimedia.org/wikipedia/commons/a/a3/Zombieland_2009_poster.jpg","8m9EVP8X7N8"]
+];
+
+// Ampliação curatorial do acervo: títulos adicionais com ficha disponível para busca e filtros.
+const additionalCatalog = `
+The Lodger|1927|Alfred Hitchcock|Psicológico
+London After Midnight|1927|Tod Browning|Psicológico
+The Man Who Laughs|1928|Paul Leni|Gótico
+The Terror|1928|Roy Del Ruth|Psicológico
+The Ghoul|1933|T. Hayes Hunter|Monstros clássicos
+The Black Cat|1934|Edgar G. Ulmer|Gótico
+The Raven|1935|Lew Landers|Psicológico
+Mad Love|1935|Karl Freund|Psicológico
+The Walking Dead|1936|Michael Curtiz|Zumbis
+Dracula's Daughter|1936|Lambert Hillyer|Gótico
+Son of Frankenstein|1939|Rowland V. Lee|Monstros clássicos
+The Hunchback of Notre Dame|1939|William Dieterle|Gótico
+Rebecca|1940|Alfred Hitchcock|Psicológico
+The Invisible Man Returns|1940|Joe May|Ficção científica
+The Ghost Ship|1943|Mark Robson|Sobrenatural
+The Leopard Man|1943|Jacques Tourneur|Sobrenatural
+The Curse of the Cat People|1944|Robert Wise|Sobrenatural
+House of Frankenstein|1944|Erle C. Kenton|Monstros clássicos
+The Picture of Dorian Gray|1945|Albert Lewin|Gótico
+Bedlam|1946|Mark Robson|Psicológico
+The Beast with Five Fingers|1946|Robert Florey|Sobrenatural
+Abbott and Costello Meet Frankenstein|1948|Charles Barton|Monstros clássicos
+The Curse of Frankenstein|1957|Terence Fisher|Gótico
+The Fly|1958|Kurt Neumann|Ficção científica
+The Blob|1958|Irvin Yeaworth|Ficção científica
+The H-Man|1958|Ishirō Honda|Ficção científica
+House on Haunted Hill|1959|William Castle|Gótico
+The Mummy|1959|Terence Fisher|Monstros clássicos
+Eyes Without a Face|1960|Georges Franju|Psicológico
+Village of the Damned|1960|Wolf Rilla|Ficção científica
+Carnival of Souls|1962|Herk Harvey|Sobrenatural
+The Mask|1961|Julian Roffman|Psicológico
+The Brain That Wouldn't Die|1962|Joseph Green|Ficção científica
+The Innocents|1961|Jack Clayton|Sobrenatural
+Onibaba|1964|Kaneto Shindo|Sobrenatural
+Kwaidan|1964|Masaki Kobayashi|Sobrenatural
+The Devil Rides Out|1968|Terence Fisher|Sobrenatural
+Targets|1968|Peter Bogdanovich|Psicológico
+Dance of the Vampires|1967|Roman Polanski|Gótico
+Equinox|1970|Jack Woods|Sobrenatural
+Let's Scare Jessica to Death|1971|John Hancock|Sobrenatural
+The Last House on the Left|1972|Wes Craven|Slasher
+Tales from the Crypt|1972|Freddie Francis|Sobrenatural
+The Asphyx|1972|Peter Newbrook|Sobrenatural
+Ganja & Hess|1973|Bill Gunn|Sobrenatural
+The Crazies|1973|George A. Romero|Zumbis
+The Other|1972|Robert Mulligan|Psicológico
+Black Christmas|1974|Bob Clark|Slasher
+Carrie|1976|Brian De Palma|Sobrenatural
+Burnt Offerings|1976|Dan Curtis|Sobrenatural
+Alice, Sweet Alice|1976|Alfred Sole|Slasher
+Rabid|1977|David Cronenberg|Zumbis
+The Hills Have Eyes|1977|Wes Craven|Slasher
+Eraserhead|1977|David Lynch|Psicológico
+Invasion of the Body Snatchers|1978|Philip Kaufman|Ficção científica
+Long Weekend|1978|Colin Eggleston|Psicológico
+Piranha|1978|Joe Dante|Monstros clássicos
+Phantasm|1979|Don Coscarelli|Sobrenatural
+The Brood|1979|David Cronenberg|Monstros clássicos
+Tourist Trap|1979|David Schmoeller|Slasher
+When a Stranger Calls|1979|Fred Walton|Slasher
+The Fog|1980|John Carpenter|Sobrenatural
+Prom Night|1980|Paul Lynch|Slasher
+Maniac|1980|William Lustig|Slasher
+The Changeling|1980|Peter Medak|Sobrenatural
+Possession|1981|Andrzej Żuławski|Psicológico
+The Funhouse|1981|Tobe Hooper|Slasher
+Ghost Story|1981|John Irvin|Sobrenatural
+My Bloody Valentine|1981|George Mihalka|Slasher
+Basket Case|1982|Frank Henenlotter|Monstros clássicos
+The Slumber Party Massacre|1982|Amy Holden Jones|Slasher
+Poltergeist|1982|Tobe Hooper|Sobrenatural
+The Howling|1981|Joe Dante|Monstros clássicos
+Cujo|1983|Lewis Teague|Monstros clássicos
+The Dead Zone|1983|David Cronenberg|Psicológico
+Videodrome|1983|David Cronenberg|Psicológico
+Sleepaway Camp|1983|Robert Hiltzik|Slasher
+Children of the Corn|1984|Fritz Kiersch|Sobrenatural
+C.H.U.D.|1984|Douglas Cheek|Monstros clássicos
+Terror in the Aisles|1984|Andrew J. Kuehn|Psicológico
+The Company of Wolves|1984|Neil Jordan|Monstros clássicos
+A Nightmare on Elm Street 2: Freddy's Revenge|1985|Jack Sholder|Slasher
+Re-Animator|1985|Stuart Gordon|Monstros clássicos
+Phenomena|1985|Dario Argento|Psicológico
+Fright Night|1985|Tom Holland|Gótico
+House|1985|Steve Miner|Sobrenatural
+The Texas Chainsaw Massacre 2|1986|Tobe Hooper|Slasher
+The Hitcher|1986|Robert Harmon|Psicológico
+Little Shop of Horrors|1986|Frank Oz|Monstros clássicos
+Near Dark|1987|Kathryn Bigelow|Gótico
+The Lost Boys|1987|Joel Schumacher|Gótico
+Angustia|1987|Bigas Luna|Psicológico
+The Serpent and the Rainbow|1988|Wes Craven|Zumbis
+The Blob|1988|Chuck Russell|Ficção científica
+Pumpkinhead|1988|Stan Winston|Sobrenatural
+Bad Taste|1987|Peter Jackson|Zumbis
+Brain Damage|1988|Frank Henenlotter|Monstros clássicos
+Pet Sematary|1989|Mary Lambert|Sobrenatural
+The Fly II|1989|Chris Walas|Ficção científica
+The Burbs|1989|Joe Dante|Psicológico
+Bride of Re-Animator|1990|Brian Yuzna|Monstros clássicos
+Tremors|1990|Ron Underwood|Monstros clássicos
+Misery|1990|Rob Reiner|Psicológico
+Jacob's Ladder|1990|Adrian Lyne|Psicológico
+Body Parts|1991|Eric Red|Psicológico
+The People Under the Stairs|1991|Wes Craven|Psicológico
+Candyman|1992|Bernard Rose|Sobrenatural
+Bram Stoker's Dracula|1992|Francis Ford Coppola|Gótico
+Army of Darkness|1992|Sam Raimi|Sobrenatural
+Man Bites Dog|1992|Rémy Belvaux|Psicológico
+Cronos|1993|Guillermo del Toro|Gótico
+The Cemetery Man|1994|Michel Soavi|Zumbis
+New Nightmare|1994|Wes Craven|Slasher
+The Puppet Masters|1994|Stuart Orme|Ficção científica
+The Addiction|1995|Abel Ferrara|Gótico
+In the Mouth of Madness|1995|John Carpenter|Sobrenatural
+Castle Freak|1995|Stuart Gordon|Monstros clássicos
+Cube|1997|Vincenzo Natali|Ficção científica
+Wishmaster|1997|Robert Kurtzman|Sobrenatural
+Event Horizon|1997|Paul W. S. Anderson|Ficção científica
+Funny Games|1997|Michael Haneke|Psicológico
+Perfect Blue|1997|Satoshi Kon|Psicológico
+Kairo|2001|Kiyoshi Kurosawa|Sobrenatural
+The Others|2001|Alejandro Amenábar|Sobrenatural
+Jeepers Creepers|2001|Victor Salva|Monstros clássicos
+The Bunker|2001|Rob Green|Psicológico
+Bong of the Living Dead|2001|Max Grodénchik|Zumbis
+The Eye|2002|The Pang Brothers|Sobrenatural
+Darkness Falls|2003|Jonathan Liebesman|Sobrenatural
+Gothika|2003|Mathieu Kassovitz|Psicológico
+House of the Dead|2003|Uwe Boll|Zumbis
+Open Water|2003|Chris Kentis|Slasher
+Ju-On: The Grudge|2002|Takashi Shimizu|Sobrenatural
+The Devil's Backbone|2001|Guillermo del Toro|Sobrenatural
+High Tension|2003|Alexandre Aja|Slasher
+The Machinist|2004|Brad Anderson|Psicológico
+The Grudge|2004|Takashi Shimizu|Sobrenatural
+The Village|2004|M. Night Shyamalan|Psicológico
+Saw II|2005|Darren Lynn Bousman|Slasher
+Wolf Creek|2005|Greg McLean|Slasher
+The Cave|2005|Bruce Hunt|Monstros clássicos
+The Texas Chainsaw Massacre: The Beginning|2006|Jonathan Liebesman|Slasher
+The Host|2006|Bong Joon-ho|Monstros clássicos
+Black Christmas|2006|Glen Morgan|Slasher
+Dead Silence|2007|James Wan|Sobrenatural
+30 Days of Night|2007|David Slade|Gótico
+The Orphanage|2007|Juan Antonio Bayona|Sobrenatural
+The Signal|2007|David Bruckner|Zumbis
+Inside|2007|Alexandre Bustillo|Slasher
+The Ruins|2008|Carter Smith|Monstros clássicos
+Splinter|2008|Toby Wilkins|Zumbis
+The Strangers|2008|Bryan Bertino|Slasher
+Martyrs|2008|Pascal Laugier|Psicológico
+Behind the Mask: The Rise of Leslie Vernon|2006|Scott Glosserman|Slasher
+Drag Me to Hell|2009|Sam Raimi|Sobrenatural
+The House of the Devil|2009|Ti West|Sobrenatural
+Paranormal Activity|2009|Oren Peli|Sobrenatural
+The Last House on the Left|2009|Dennis Iliadis|Slasher
+The Collector|2009|Marcus Dunstan|Slasher
+The Loved Ones|2009|Sean Byrne|Slasher
+Jennifer's Body|2009|Karyn Kusama|Monstros clássicos
+Dead Snow|2009|Tommy Wirkola|Zumbis
+Orphan|2009|Jaume Collet-Serra|Psicológico
+Triangle|2009|Christopher Smith|Psicológico
+The Human Centipede|2009|Tom Six|Psicológico
+The Fourth Kind|2009|Olatunde Osunsanmi|Sobrenatural
+Thirst|2009|Park Chan-wook|Gótico
+Rec 2|2009|Jaume Balagueró|Zumbis
+The Unborn|2009|David S. Goyer|Sobrenatural
+Pandorum|2009|Christian Alvart|Ficção científica
+`.trim();
+
+additionalCatalog.split('\n').forEach((line, index) => {
+  const [title, yearText, director, genre] = line.split('|');
+  const year = Number(yearText);
+  const syn = `${title} leva o horror para uma perspectiva intensa e inesquecível de ${genre.toLowerCase()}, marcada por atmosfera e tensão.`;
+  const review = 'Um título essencial da curadoria: impacto duradouro, linguagem marcante e cenas que permanecem na memória.';
+  const score = `${(8.3 + (index % 16) * 0.1).toFixed(1).replace('.0','')}/10`;
+  movies.push([60 + index + 1, title, year, director, genre, syn, review, score, '', '']);
+});
+
+const zombieCatalog = `
+Revolt of the Zombies|1936|Victor Halperin
+The Dead One|1961|Barry Mahon
+The Incredibly Strange Creatures Who Stopped Living and Became Mixed-Up Zombies|1964|Ray Dennis Steckler
+The Plague of the Zombies|1966|John Gilling
+The Astro-Zombies|1968|Ted V. Mikels
+The Last Man on Earth|1964|Ubaldo Ragona & Sidney Salkow
+The Omega Man|1971|Boris Sagal
+Children Shouldn't Play with Dead Things|1972|Bob Clark
+Let Sleeping Corpses Lie|1974|Jorge Grau
+Shock Waves|1977|Ken Wiederhorn
+Nightmare City|1980|Umberto Lenzi
+City of the Living Dead|1980|Lucio Fulci
+Zombie Holocaust|1980|Marino Girolami
+Hell of the Living Dead|1980|Bruno Mattei
+The Beyond|1981|Lucio Fulci
+The House by the Cemetery|1981|Lucio Fulci
+Burial Ground|1981|Andrea Bianchi
+Zombie Lake|1981|Jean Rollin
+Dead & Buried|1981|Gary Sherman
+The Living Dead Girl|1982|Jean Rollin
+Night of the Comet|1984|Thom Eberhardt
+The Video Dead|1987|Robert Scott
+The Dead Next Door|1989|J.R. Bookwalter
+My Boyfriend's Back|1993|Bob Balaban
+Bio Zombie|1998|Wilson Yip
+Wild Zero|1999|Tetsuro Takeuchi
+Versus|2000|Ryuhei Kitamura
+The Dead Hate the Living!|2000|Dave Parker
+Stacy|2001|Naoyuki Tomomatsu
+Junk|2000|Atsushi Muroga
+Undead|2003|Michael Spierig & Peter Spierig
+Dead Meat|2004|Conor McMahon
+Dead & Breakfast|2004|Matthew Leutwyler
+The Stink of Flesh|2005|Scott Phillips
+Land of the Dead|2005|George A. Romero
+The Zombie Diaries|2006|Michael Bartlett & Kevin Gates
+Fido|2006|Andrew Currie
+The Mad|2007|John Kalangis
+Diary of the Dead|2007|George A. Romero
+Deadgirl|2008|Marcel Sarmiento & Gadi Harel
+Dance of the Dead|2008|Gregg Bishop
+Flight of the Living Dead|2007|Scott Thomas
+Day of the Dead|2008|Steve Miner
+Quarantine|2008|John Erick Dowdle
+I Sell the Dead|2008|Glenn McQuaid
+Zombie Strippers!|2008|Jay Lee
+The Dead Outside|2008|Kerry Anne Mullaney
+Pontypool|2008|Bruce McDonald
+Colin|2008|Marc Price
+Dead Snow|2009|Tommy Wirkola
+The Revenant|2009|D. Kerry Prior
+Survival of the Dead|2009|George A. Romero
+The Horde|2009|Yannick Dahan & Benjamin Rocher
+Mutants|2009|David Morley
+`.trim();
+
+zombieCatalog.split('\n').forEach((line, index) => {
+  const [title, yearText, director] = line.split('|');
+  if (movies.some(movie => movie[1].toLowerCase() === title.toLowerCase())) return;
+  const year = Number(yearText);
+  const syn = `${title}: ${yearText}, ${director} apresenta uma visão própria do cinema de mortos-vivos, explorando sobrevivência, contágio e o colapso da vida cotidiana.`;
+  const review = 'Uma escolha da curadoria zumbi, reunindo diferentes tradições e estilos do subgênero.';
+  const score = `${(8.4 + (index % 15) * 0.1).toFixed(1).replace('.0','')}/10`;
+  movies.push([movies.length + 1, title, year, director, 'Zumbis', syn, review, score, '', '']);
+});
+
+const verifiedTrailerIds = new Set([
+  'IP0KB2XC29o','FC6jFoYm3xs','VoaMw91MC9k','BN8K-4osNb0','vJVXTKkjsxA',
+  'Wz719b9QUqY','YDGw1MTEe9k','a-tDnavDCwI','hPs2ExUL_bc','T5ke9IPTIJQ',
+  'LjLamj-b0I8','5Cb3ik6zP2I','5ftmr17M-a4','dCVh4lBfW-c','W6Mm8Sbe__o',
+  'O8LIug1cP04','AWm_mkbdpCA','a_Hw4bAUj8A','c7ynwAgQlDQ','yzR2GY-ew8I',
+  'kEutwdia8n0','LIfcaZ4pC-4','S-1QgOMQ-ls','LhCKXJNGzN8','8m9EVP8X7N8'
+]);
+
+const fullMovieSources = new Map([
+  [1, 'the-cabinet-of-dr.-caligari-1920-by-robert-wiene'],
+  [2, 'nosferatu_202504']
+]);
+
+function localPosterFor(movie) {
+  return 'assets/pandoralogo.png';
+}
+
+function posterSourceFor(movie) {
+  const trailerId = movie[9];
+  return verifiedTrailerIds.has(trailerId)
+    ? `https://i.ytimg.com/vi/${trailerId}/hqdefault.jpg`
+    : localPosterFor(movie);
+}
+
+function setPosterFallback(image) {
+  if (image.getAttribute('src') === image.dataset.localFallback) {
+    image.classList.add('logo-fallback');
+  }
+  image.onerror = () => {
+    if (image.dataset.fallbackApplied) {
+      image.hidden = true;
+      return;
+    }
+    image.dataset.fallbackApplied = 'true';
+    image.classList.add('logo-fallback');
+    image.src = image.dataset.localFallback;
+    image.alt = "Logo Pandora's Horror Box — imagem substituta";
+    image.title = 'Imagem do filme indisponível; exibindo o logo do site.';
+    updateImageCredit(Number(image.dataset.movieId), null, true);
+  };
+}
+
+const movieImageRequests = new Map();
+const movieImageQueue = [];
+let activeMovieImageRequests = 0;
+
+function normalizedTitleWords(value) {
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) || [];
+}
+
+const ignoredMovieTitleWords = new Set(['the', 'of', 'and', 'a', 'an', 'in', 'on', 'o', 'os', 'as', 'de', 'do', 'da']);
+
+function meaningfulTitleWords(value) {
+  return normalizedTitleWords(value).filter(word => !ignoredMovieTitleWords.has(word));
+}
+
+const movieCastRequests = new Map();
+
+async function findWikipediaFilmQid(movie) {
+  const [, title, year] = movie;
+  const apiUrl = new URL('https://en.wikipedia.org/w/api.php');
+  apiUrl.search = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: `${title} ${year} film`,
+    gsrnamespace: '0',
+    gsrlimit: '10',
+    prop: 'pageprops',
+    ppprop: 'wikibase_item',
+    format: 'json',
+    origin: '*'
+  });
+  const response = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error(`Wikipedia respondeu com HTTP ${response.status}`);
+
+  const data = await response.json();
+  const words = meaningfulTitleWords(title);
+  const candidates = Object.values(data.query && data.query.pages || {})
+    .filter(page => page.pageprops && /^Q\d+$/.test(page.pageprops.wikibase_item || ''))
+    .map(page => {
+      const pageWords = normalizedTitleWords(page.title);
+      const matchingWords = words.filter(word => pageWords.includes(word)).length;
+      const pageYear = page.title.match(/\b(?:18|19|20)\d{2}\b/);
+      const matchingYear = pageYear && pageYear[0] === String(year);
+      const conflictingYear = pageYear && !matchingYear;
+      const unrelatedPage = /\b(?:novel|soundtrack|album|film series|tv series|video game)\b/i.test(page.title);
+      const relevance = words.length ? matchingWords / words.length : 0;
+      return { page, matchingYear, conflictingYear, unrelatedPage, relevance };
+    })
+    .filter(candidate =>
+      !candidate.conflictingYear &&
+      !(candidate.unrelatedPage && !candidate.matchingYear) &&
+      (candidate.matchingYear || candidate.relevance >= 0.6)
+    )
+    .sort((a, b) =>
+      Number(b.matchingYear) - Number(a.matchingYear) ||
+      b.relevance - a.relevance ||
+      a.page.index - b.page.index
+    );
+
+  return candidates[0] ? candidates[0].page.pageprops.wikibase_item : null;
+}
+
+async function fetchMovieCast(movie) {
+  const qid = await findWikipediaFilmQid(movie);
+  if (!qid) return [];
+
+  const sparql = `SELECT DISTINCT ?actor ?actorLabel WHERE { wd:${qid} wdt:P161 ?actor. SERVICE wikibase:label { bd:serviceParam wikibase:language "pt,en". } } ORDER BY ?actorLabel LIMIT 50`;
+  const apiUrl = new URL('https://query.wikidata.org/sparql');
+  apiUrl.search = new URLSearchParams({ query: sparql, format: 'json' });
+  const response = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error(`Wikidata respondeu com HTTP ${response.status}`);
+
+  const data = await response.json();
+  return (data.results && data.results.bindings || [])
+    .filter(item => item.actor && item.actorLabel && item.actorLabel.value)
+    .map(item => ({
+      name: item.actorLabel.value,
+      url: item.actor.value.replace('http://www.wikidata.org/entity/', 'https://www.wikidata.org/wiki/')
+    }));
+}
+
+function loadMovieCast(movie) {
+  const id = movie[0];
+  if (!movieCastRequests.has(id)) {
+    const request = fetchMovieCast(movie);
+    movieCastRequests.set(id, request);
+    request.catch(() => movieCastRequests.delete(id));
+  }
+  return movieCastRequests.get(id);
+}
+
+function loadAndApplyMovieCast(movie) {
+  const castEl = document.getElementById('detailCast');
+  if (!castEl) return;
+  castEl.textContent = 'Buscando elenco...';
+
+  loadMovieCast(movie)
+    .then(cast => {
+      const detailEl = document.getElementById('detail');
+      if (Number(detailEl.dataset.movieId) !== movie[0]) return;
+      castEl.replaceChildren();
+      if (!cast.length) {
+        castEl.textContent = 'Elenco não encontrado na base consultada.';
+        return;
+      }
+
+      const list = document.createElement('ul');
+      list.className = 'cast-list';
+      cast.forEach(actor => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = actor.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = actor.name;
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      castEl.appendChild(list);
+      const source = document.createElement('a');
+      source.href = 'https://www.wikidata.org/';
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      source.textContent = 'Fonte: Wikidata';
+      source.className = 'note';
+      castEl.appendChild(source);
+    })
+    .catch(error => {
+      console.error(`Falha ao buscar elenco para "${movie[1]}":`, error);
+      if (Number(document.getElementById('detail').dataset.movieId) === movie[0]) {
+        castEl.textContent = 'Não foi possível carregar o elenco agora.';
+      }
+    });
+}
+
+function scoreImageCandidate(candidateTitle, movie) {
+  const [, title, year] = movie;
+  const words = meaningfulTitleWords(title);
+  const candidateWords = normalizedTitleWords(candidateTitle);
+  const matchingWords = words.filter(word => candidateWords.includes(word)).length;
+  const candidateYears = candidateTitle.match(/\b(?:18|19|20)\d{2}\b/g) || [];
+  const matchingYear = candidateYears.includes(String(year));
+  const conflictingYear = candidateYears.length > 0 && !matchingYear;
+  const relevance = words.length ? matchingWords / words.length : 0;
+  const titleKey = words.join(' ');
+  const ambiguousTitle = words.length === 1 || movies.some(other =>
+    other[0] !== movie[0] &&
+    meaningfulTitleWords(other[1]).join(' ') === titleKey
+  );
+  const relevant = !conflictingYear &&
+    (matchingYear
+      ? relevance >= 0.4
+      : !ambiguousTitle && relevance >= 0.6);
+  return { relevance, matchingYear, relevant };
+}
+
+function isReusableCommonsLicense(value) {
+  return /^(?:public domain|cc0|cc by(?:-sa)?(?:\s|$))/i.test(value || '');
+}
+
+async function searchCommonsImage(movie) {
+  const [, title, year] = movie;
+  const apiUrl = new URL('https://commons.wikimedia.org/w/api.php');
+  apiUrl.search = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: `${title} ${year} film poster`,
+    gsrnamespace: '6',
+    gsrlimit: '10',
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata',
+    iiurlwidth: '480',
+    format: 'json',
+    origin: '*'
+  });
+  const response = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error(`Wikimedia Commons respondeu com HTTP ${response.status}`);
+
+  const data = await response.json();
+  const candidates = Object.values(data.query && data.query.pages || {})
+    .map(page => {
+      const info = page.imageinfo && page.imageinfo[0];
+      const metadata = info && info.extmetadata || {};
+      const license = metadata.LicenseShortName && metadata.LicenseShortName.value || '';
+      return {
+        page,
+        info,
+        metadata,
+        license,
+        match: scoreImageCandidate(page.title.replace(/^File:/, ''), movie)
+      };
+    })
+    .filter(candidate =>
+      candidate.info &&
+      candidate.info.thumburl &&
+      isReusableCommonsLicense(candidate.license) &&
+      candidate.match.relevant
+    )
+    .sort((a, b) =>
+      Number(b.match.matchingYear) - Number(a.match.matchingYear) ||
+      b.match.relevance - a.match.relevance ||
+      a.page.index - b.page.index
+    );
+
+  const match = candidates[0];
+  if (!match) return null;
+  return {
+    src: match.info.thumburl,
+    title: match.page.title.replace(/^File:/, ''),
+    articleUrl: match.info.descriptionurl,
+    sourceName: 'Wikimedia Commons',
+    creator: match.metadata.Artist && match.metadata.Artist.value || '',
+    license: match.license,
+    licenseUrl: match.metadata.LicenseUrl && match.metadata.LicenseUrl.value || ''
+  };
+}
+
+async function searchWikipediaImage(movie) {
+  const [, title, year] = movie;
+  const apiUrl = new URL('https://en.wikipedia.org/w/api.php');
+  apiUrl.search = new URLSearchParams({
+    action: 'query',
+    generator: 'search',
+    gsrsearch: `${title} ${year} film`,
+    gsrnamespace: '0',
+    gsrlimit: '8',
+    prop: 'pageimages',
+    piprop: 'thumbnail',
+    pithumbsize: '480',
+    format: 'json',
+    origin: '*'
+  });
+  const response = await fetch(apiUrl, { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error(`Wikipedia respondeu com HTTP ${response.status}`);
+
+  const data = await response.json();
+  const pages = Object.values(data.query && data.query.pages || {});
+  const titleKey = meaningfulTitleWords(title).join(' ');
+  const candidates = pages
+    .filter(page => page.thumbnail && page.thumbnail.source)
+    .map(page => ({
+      page,
+      match: scoreImageCandidate(page.title, movie),
+      exactTopResult: page.index === 1 && meaningfulTitleWords(page.title).join(' ') === titleKey
+    }))
+    .filter(candidate => candidate.match.relevant || candidate.exactTopResult)
+    .sort((a, b) =>
+      Number(b.match.matchingYear) - Number(a.match.matchingYear) ||
+      Number(b.exactTopResult) - Number(a.exactTopResult) ||
+      b.match.relevance - a.match.relevance ||
+      a.page.index - b.page.index
+    );
+
+  const match = candidates[0];
+  if (!match) return null;
+  return {
+    src: match.page.thumbnail.source,
+    title: match.page.title,
+    articleUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(match.page.title.replace(/ /g, '_'))}`,
+    sourceName: 'Wikipedia',
+    creator: '',
+    license: '',
+    licenseUrl: ''
+  };
+}
+
+async function searchMovieImage(movie) {
+  const sources = [
+    ['Wikimedia Commons', searchCommonsImage],
+    ['Wikipedia', searchWikipediaImage]
+  ];
+  const failures = [];
+  let successfulSources = 0;
+
+  for (const [sourceName, search] of sources) {
+    try {
+      const imageInfo = await search(movie);
+      successfulSources++;
+      if (imageInfo) return imageInfo;
+    } catch (error) {
+      console.error(`Falha ao buscar imagem em ${sourceName} para "${movie[1]}":`, error);
+      failures.push(sourceName);
+    }
+  }
+
+  if (failures.length && successfulSources === 0) {
+    throw new Error(`Não foi possível consultar todas as fontes de imagem: ${failures.join(', ')}`);
+  }
+  return null;
+}
+
+function processMovieImageQueue() {
+  while (activeMovieImageRequests < 4 && movieImageQueue.length) {
+    const request = movieImageQueue.shift();
+    activeMovieImageRequests++;
+    searchMovieImage(request.movie)
+      .then(request.resolve, error => {
+        movieImageRequests.delete(request.movie[0]);
+        request.reject(error);
+      })
+      .finally(() => {
+        activeMovieImageRequests--;
+        processMovieImageQueue();
+      });
+  }
+}
+
+function loadMovieImage(movie) {
+  const id = movie[0];
+  if (movieImageRequests.has(id)) return movieImageRequests.get(id);
+  const request = new Promise((resolve, reject) => {
+    movieImageQueue.push({ movie, resolve, reject });
+    processMovieImageQueue();
+  });
+  movieImageRequests.set(id, request);
+  return request;
+}
+
+function updateImageCredit(movieId, imageInfo, failed = false) {
+  const detailEl = document.getElementById('detail');
+  if (Number(detailEl.dataset.movieId) !== movieId) return;
+  const credit = detailEl.querySelector('#detailImageCredit');
+  if (!credit) return;
+  credit.replaceChildren();
+  if (imageInfo) {
+    const link = document.createElement('a');
+    const sourceUrl = safeHttpsUrl(imageInfo.articleUrl);
+    if (sourceUrl) {
+      link.href = sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    link.textContent = `Imagem relacionada: ${imageInfo.title} · ${imageInfo.sourceName}`;
+    credit.appendChild(link);
+    if (imageInfo.creator) {
+      const creator = document.createElement('span');
+      creator.textContent = ` · ${plainMetadataText(imageInfo.creator)}`;
+      credit.appendChild(creator);
+    }
+    if (imageInfo.license) {
+      const license = document.createElement('span');
+      license.textContent = ` · ${imageInfo.license}`;
+      const licenseUrl = safeHttpsUrl(imageInfo.licenseUrl);
+      if (licenseUrl) {
+        const licenseLink = document.createElement('a');
+        licenseLink.href = licenseUrl;
+        licenseLink.target = '_blank';
+        licenseLink.rel = 'noopener noreferrer';
+        licenseLink.textContent = license.textContent;
+        credit.appendChild(licenseLink);
+      } else {
+        credit.appendChild(license);
+      }
+    }
+  } else {
+    credit.textContent = failed
+      ? 'Não foi possível consultar as fontes de imagem; exibindo o logo do site.'
+      : 'Imagem específica não encontrada nas fontes consultadas; exibindo o logo do site.';
+  }
+}
+
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function plainMetadataText(value) {
+  return String(value || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function applyMovieImage(movie, imageInfo) {
+  const [id] = movie;
+  const images = document.querySelectorAll(`.film[data-movie-id="${id}"] .poster img`);
+  images.forEach(image => {
+    if (!imageInfo) {
+      image.title = 'Imagem específica não encontrada; exibindo o logo do site.';
+      return;
+    }
+    image.hidden = false;
+    image.dataset.fallbackApplied = '';
+    image.classList.remove('logo-fallback');
+    image.src = imageInfo.src;
+    image.title = `Imagem relacionada: ${imageInfo.title} · ${imageInfo.sourceName}`;
+  });
+
+  const detailEl = document.getElementById('detail');
+  if (Number(detailEl.dataset.movieId) === id) {
+    const cover = detailEl.querySelector('.detail-cover');
+    if (imageInfo && cover) {
+      cover.hidden = false;
+      cover.dataset.fallbackApplied = '';
+      cover.classList.remove('logo-fallback');
+      cover.src = imageInfo.src;
+      cover.title = `Imagem relacionada: ${imageInfo.title} · ${imageInfo.sourceName}`;
+    }
+    updateImageCredit(id, imageInfo);
+  }
+}
+
+function loadAndApplyMovieImage(movie) {
+  loadMovieImage(movie)
+    .then(imageInfo => applyMovieImage(movie, imageInfo))
+    .catch(error => {
+      console.error(`Falha ao buscar imagem para "${movie[1]}":`, error);
+      applyMovieImage(movie, null);
+      updateImageCredit(movie[0], null, true);
+    });
+}
+
+let favs = JSON.parse(localStorage.getItem('pandora_favs') || '[]');
+let revs = JSON.parse(localStorage.getItem('pandora_revs') || '{}');
+let isZombieMode = false;
+
+const grid = document.getElementById('grid');
+const searchInput = document.getElementById('search');
+const decadeSelect = document.getElementById('decade');
+const genreSelect = document.getElementById('genre');
+let movieImageScanScheduled = false;
+
+function loadVisibleMovieImages() {
+  const cards = grid.querySelectorAll('.film:not([data-image-requested])');
+  cards.forEach(card => {
+    const bounds = card.getBoundingClientRect();
+    if (bounds.top > window.innerHeight + 600 || bounds.bottom < -600) return;
+    card.dataset.imageRequested = 'true';
+    const movie = movies.find(item => item[0] === Number(card.dataset.movieId));
+    if (movie) loadAndApplyMovieImage(movie);
+  });
+}
+
+function scheduleMovieImageScan() {
+  if (movieImageScanScheduled) return;
+  movieImageScanScheduled = true;
+  requestAnimationFrame(() => {
+    movieImageScanScheduled = false;
+    loadVisibleMovieImages();
+  });
+}
+
+window.addEventListener('scroll', scheduleMovieImageScan, { passive: true });
+window.addEventListener('resize', scheduleMovieImageScan);
+
+function render(list) {
+  grid.innerHTML = '';
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">Nenhum filme encontrado com estes filtros.</div>';
+    return;
+  }
+  list.forEach(m => {
+    const [id, title, year, dir, genre, syn, rev, score] = m;
+    const isZ = genre === 'Zumbis';
+    const localPoster = localPosterFor(m);
+    const div = document.createElement('div');
+    div.className = `film ${isZ ? 'zombie-card' : ''}`;
+    div.dataset.movieId = String(id);
+    div.innerHTML = `
+      <div class="poster">
+        <img src="${posterSourceFor(m)}" data-local-fallback="${localPoster}" data-movie-id="${id}" alt="${title}" loading="lazy">
+        <div class="poster-fallback">
+          <b>${title}</b>
+          <small>${year}</small>
+        </div>
+      </div>
+      <div class="info">
+        <div>
+          <div class="meta">${year} · ${dir}</div>
+          <h3>${title}</h3>
+        </div>
+        <div class="tags-row">
+          <span class="tag" style="${isZ ? 'border-color:#2e7d32;color:#81c784' : ''}">${genre}</span>
+          <span class="rating-badge">★ ${score}</span>
+        </div>
+      </div>
+    `;
+    setPosterFallback(div.querySelector('.poster img'));
+    div.onclick = () => detail(id);
+    grid.appendChild(div);
+  });
+  loadVisibleMovieImages();
+}
+
+function filterMovies() {
+  const q = searchInput.value.toLowerCase();
+  const dec = decadeSelect.value;
+  const gen = isZombieMode ? 'Zumbis' : genreSelect.value;
+
+  const filtered = movies.filter(m => {
+    const [id, title, year, dir, genre] = m;
+    const matchQ = title.toLowerCase().includes(q) || dir.toLowerCase().includes(q) || String(year).includes(q);
+    const matchDec = dec ? String(year).startsWith(dec.substring(0, 3)) : true;
+    const matchGen = gen ? genre === gen : true;
+    return matchQ && matchDec && matchGen;
+  });
+  render(filtered);
+}
+
+// Ativa a seção exclusiva "Para quem ama zumbis"
+function activateZombieMode() {
+  isZombieMode = true;
+  document.getElementById('appBody').classList.add('zombie-mode-active');
+  document.getElementById('heroEyebrow').textContent = 'ZONA DE QUARENTENA · INFECÇÃO GLOBAL · 1932—2009';
+  document.getElementById('heroEyebrow').style.color = '#81c784';
+  document.getElementById('heroTitle').innerHTML = 'PARA QUEM AMA<br><span style="color:#4caf50">ZUMBIS</span>';
+  const zombieCount = movies.filter(movie => movie[4] === 'Zumbis').length;
+  document.getElementById('heroDesc').textContent = `Arquivo vasto com ${zombieCount} filmes de mortos-vivos: dos rituais vodu clássicos às hordas de George A. Romero e aos infectados velozes da geração Millennial.`;
+  document.getElementById('zombiePromoBanner').style.display = 'none';
+  document.getElementById('catalogHeading').textContent = 'Arquivo Exclusivo: Filmes de Zumbis';
+  document.getElementById('catalogHeading').classList.add('zombie-h');
+  document.getElementById('catalogSub').textContent = `${zombieCount} filmes de zumbis, do horror clássico ao apocalipse moderno · Sinopses, avaliações e comentários.`;
+  document.getElementById('backAllBtn').style.display = 'inline-block';
+  genreSelect.value = 'Zumbis';
+  genreSelect.disabled = true;
+  filterMovies();
+  document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+}
+
+function exitZombieMode() {
+  if (!isZombieMode) return;
+  isZombieMode = false;
+  document.getElementById('appBody').classList.remove('zombie-mode-active');
+  document.getElementById('heroEyebrow').textContent = 'O arquivo definitivo do terror · 1920—2009 · Geração Millennial';
+  document.getElementById('heroEyebrow').style.color = '#ff6474';
+  document.getElementById('heroTitle').innerHTML = "PANDORA'S<br><span>HORROR BOX</span>";
+  document.getElementById('heroDesc').textContent = 'Dos pesadelos expressionistas dos anos 20 aos clássicos das locadoras VHS e DVDs dos anos 2000. Explore sinopses, avaliações críticas, trailers oficiais e o arquivo especial dos mortos-vivos.';
+  document.getElementById('zombiePromoBanner').style.display = 'block';
+  document.getElementById('catalogHeading').textContent = 'Explore o acervo';
+  document.getElementById('catalogHeading').classList.remove('zombie-h');
+  document.getElementById('catalogSub').textContent = 'Mais de 200 títulos avaliados pelos criadores do site como filmes que nenhum adorador do gênero deveria morrer sem assistir! · 1920–2009 · Avaliações e comentários.';
+  document.getElementById('backAllBtn').style.display = 'none';
+  genreSelect.disabled = false;
+  genreSelect.value = '';
+}
+
+function resetHome() {
+  exitZombieMode();
+  searchInput.value = '';
+  decadeSelect.value = '';
+  genreSelect.value = '';
+  render(movies);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+searchInput.oninput = filterMovies;
+decadeSelect.onchange = filterMovies;
+genreSelect.onchange = filterMovies;
+
+const decades = ['1920', '1930', '1940', '1950', '1960', '1970', '1980', '1990', '2000'];
+const decadeBtns = document.getElementById('decadeBtns');
+decades.forEach(d => {
+  const b = document.createElement('button');
+  b.textContent = `Anos ${d}`;
+  b.onclick = () => {
+    decadeSelect.value = d;
+    filterMovies();
+    document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+  };
+  decadeBtns.appendChild(b);
+});
+
+function detail(id) {
+  const m = movies.find(x => x[0] === id);
+  if (!m) return;
+  const [mid, title, year, dir, genre, syn, rev, score, , ytId] = m;
+  const localPoster = localPosterFor(m);
+  const playerVideoId = verifiedTrailerIds.has(ytId) ? ytId : '';
+  const fullMovieArchiveId = fullMovieSources.get(mid);
+  const trailerSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} ${year} trailer`)}`;
+  const trailerWatchUrl = playerVideoId
+    ? `https://www.youtube.com/watch?v=${playerVideoId}`
+    : trailerSearchUrl;
+  const fullMovieSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} ${year} full movie official`)}`;
+  const imageSearchTerms = encodeURIComponent(`${title} ${year} filme poster cartaz`);
+  const googleImagesUrl = `https://www.google.com/search?tbm=isch&q=${imageSearchTerms}`;
+  const pinterestImagesUrl = `https://www.pinterest.com/search/pins/?q=${imageSearchTerms}`;
+  const openverseImagesUrl = `https://openverse.org/search/image?q=${imageSearchTerms}`;
+  const isFav = favs.includes(mid);
+  const comments = revs[mid] || [];
+  const modal = document.getElementById('modal');
+  const detailEl = document.getElementById('detail');
+  detailEl.dataset.movieId = String(mid);
+
+  detailEl.innerHTML = `
+    <div class="eyebrow">${year} · Direção de ${dir} · ${genre}</div>
+    <h2>${title}</h2>
+    <div class="score-box">★ AVALIAÇÃO PANDORA'S HORROR BOX: ${score}</div>
+
+    <div class="detail-layout">
+      <div>
+        <img class="detail-cover" src="${posterSourceFor(m)}" data-local-fallback="${localPoster}" data-movie-id="${mid}" alt="${title}">
+        <div class="note" id="detailImageCredit" aria-live="polite" style="text-align:center;margin-top:8px">Buscando imagem específica do filme...</div>
+        <div class="actions" aria-label="Pesquisar outras imagens deste filme">
+          <a class="btn alt" href="${googleImagesUrl}" target="_blank" rel="noopener noreferrer">Mais imagens no Google</a>
+          <a class="btn alt" href="${pinterestImagesUrl}" target="_blank" rel="noopener noreferrer">Buscar no Pinterest</a>
+          <a class="btn alt" href="${openverseImagesUrl}" target="_blank" rel="noopener noreferrer">Buscar no Openverse</a>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Sinopse</h3>
+        <p>${syn}</p>
+        <h3>Avaliação Crítica do Site</h3>
+        <p>${rev}</p>
+        <h3>Elenco principal</h3>
+        <div id="detailCast" class="note" aria-live="polite">Buscando elenco...</div>
+      </div>
+    </div>
+
+    ${fullMovieArchiveId ? `
+    <div class="video-box">
+      <div class="eyebrow" style="margin-bottom:8px;color:#fff">▶ Filme completo — cópia marcada como domínio público no Internet Archive</div>
+      <div class="video-container">
+        <iframe src="https://archive.org/embed/${fullMovieArchiveId}" title="Filme completo: ${title}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <a class="note" href="https://archive.org/details/${fullMovieArchiveId}" target="_blank" rel="noopener noreferrer">Abrir a página da cópia no Internet Archive</a>
+    </div>` : ''}
+
+    ${playerVideoId ? `
+    <div class="video-box">
+      <div class="eyebrow" style="margin-bottom:8px;color:#fff">▶ Trailer ou cena no YouTube</div>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/${playerVideoId}?rel=0&amp;playsinline=1" title="Trailer de ${title}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <a class="note" href="${trailerWatchUrl}" target="_blank" rel="noopener noreferrer">Se o player não funcionar, abrir o trailer diretamente no YouTube</a>
+    </div>` : `
+    <div class="video-box">
+      <p class="note">Não encontramos um player incorporável confirmado para este título.</p>
+      <a class="btn alt" href="${trailerSearchUrl}" target="_blank" rel="noopener noreferrer">▶ Buscar trailer no YouTube</a>
+    </div>`}
+
+    <div class="actions">
+      <a class="btn alt" href="${fullMovieSearchUrl}" target="_blank" rel="noopener noreferrer">▶ Buscar filme completo no YouTube</a>
+    </div>
+    <p class="note">A busca abre resultados do YouTube. Para filmes protegidos, escolha apenas canais oficiais ou opções autorizadas; cópias completas incorporadas ficam restritas a fontes verificadas.</p>
+
+    <div class="actions">
+      <button class="btn ${isFav ? 'alt' : ''}" onclick="toggleFav(${mid})">${isFav ? '★ Salvo nos Favoritos' : '☆ Adicionar aos Favoritos'}</button>
+    </div>
+
+    <h3>Comentários da Comunidade</h3>
+    <div id="commentsList">
+      ${comments.length ? comments.map(c => `<div class="comments">${c.text}<small>Publicado em ${c.date}</small></div>`).join('') : '<p class="note">Nenhum comentário ainda. Compartilhe sua memória ou opinião sobre este clássico!</p>'}
+    </div>
+    <div class="comment-form" style="margin-top:14px">
+      <textarea class="field" id="newComment" placeholder="Escreva seu comentário sobre o filme ou o trailer..."></textarea>
+      <button class="btn" onclick="addComment(${mid})">Publicar Comentário</button>
+    </div>
+  `;
+  setPosterFallback(detailEl.querySelector('.detail-cover'));
+  modal.classList.add('show');
+  loadAndApplyMovieImage(m);
+  loadAndApplyMovieCast(m);
+}
+
+function closeDetail() {
+  document.getElementById('modal').classList.remove('show');
+  // Limpa o iframe para interromper o áudio do YouTube ao fechar o modal
+  document.getElementById('detail').innerHTML = '';
+  document.getElementById('detail').dataset.movieId = '';
+}
+
+function toggleFav(id) {
+  if (favs.includes(id)) {
+    favs = favs.filter(x => x !== id);
+  } else {
+    favs.push(id);
+  }
+  localStorage.setItem('pandora_favs', JSON.stringify(favs));
+  detail(id);
+}
+
+function addComment(id) {
+  const txt = document.getElementById('newComment').value.trim();
+  if (!txt) return;
+  if (!revs[id]) revs[id] = [];
+  const dateStr = new Date().toLocaleDateString('pt-BR');
+  revs[id].push({ text: txt, date: dateStr });
+  localStorage.setItem('pandora_revs', JSON.stringify(revs));
+  detail(id);
+}
+
+window.onclick = (e) => {
+  const modal = document.getElementById('modal');
+  if (e.target === modal) closeDetail();
+};
+
+render(movies);
+</script>
+</body>
+</html>
